@@ -1,0 +1,147 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "zzitelligence.labs.dc.qualityinsp.zdcqins",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.24.0",
+      "toolsId": "a1b27291-4402-4ca4-ab0a-998956643dad"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZMM_OD480_LOGISTICS_REPORT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.10",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zzitelligence.labs.dc.qualityinsp.zdcqins.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zzitelligence.labs.dc.qualityinsp.zdcqins.view",
+        "async": true,
+        "viewPath": "zzitelligence.labs.dc.qualityinsp.zdcqins.view"
+      },
+      "routes": [
+        {
+          "name": "QualityInsp",
+          "pattern": "",
+          "target": [
+            "TargetQualityInsp"
+          ]
+        },
+        {
+          "name": "ResultsRecord",
+          "pattern": "resultsRecord/{obj1}/{obj2}/{obj3}",
+          "target": [
+            "TargetResultsRecord"
+          ]
+        },
+        {
+          "name": "UDSet",
+          "pattern": "ud/{obj1}/{obj2}/{obj3}",
+          "target": [
+            "TargetUDSet"
+          ]
+        },
+        {
+          "name": "EditResult",
+          "pattern": "editres/{obj1}/{obj2}/{obj3}",
+          "target": [
+            "TargetEditResult"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetQualityInsp": {
+          "id": "QualityInsp",
+          "name": "QualityInsp"
+        },
+        "TargetResultsRecord": {
+          "id": "ResultsRecord",
+          "name": "ResultsRecord"
+        },
+        "TargetUDSet": {
+          "id": "UDSet",
+          "name": "UDSet"
+        },
+        "TargetEditResult": {
+          "id": "EditResult",
+          "name": "EditResult"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zzitelligence.labs.dc.qualityinsp.zdcqins.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

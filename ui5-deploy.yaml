@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: zzitelligence.labs.dc.qualityinsp.zdcqins
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: RISE-SE0
+          url: http://vhhobse0ci.sap.af.lan:44300
+        app:
+          name: ZDCQ_INSP
+          description: INSP Fiori Report
+          package: ZFIORI
+          transport: SE0K903938
+        exclude:
+          - /test/

@@ -1,0 +1,11 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <SelectDialog
+    title=""
+    class="sapUiPopupWithPadding"
+    search="_valueHelpMaterialSearch"
+    confirm="_valueHelpMaterialClose"
+    cancel="_valueHelpMaterialClose">
+  </SelectDialog>
+</core:FragmentDefinition>

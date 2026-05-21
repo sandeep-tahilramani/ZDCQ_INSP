@@ -1,0 +1,99 @@
+<mvc:View controllerName="zzitelligence.labs.dc.qualityinsp.zdcqins.controller.ResultsRecord"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%" width="100%" xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+    <Page title="{i18n>RESULTSRECORD}" class="sapUiSizeCompact" showNavButton="true" navButtonPress="_onNavBack">
+    <content>
+      <l:Grid defaultSpan="L12 M12 S12" width="auto">
+        <l:content>
+          <f:SimpleForm id="form" minWidth="1024" title="{i18n>INSPDETAILS}"
+            maxContainerCols="2">
+            <f:content>	
+              <Label text="{i18n>FWEIGHTTKTNO}"/>
+              <Text text="{formList>/0/WtTicketNum}"></Text>
+              <Label text="{i18n>FMATERIAL}"/>
+              <Text text="{formList>/0/Matnr}"></Text>
+              <Label text="{i18n>FDESCRIPTION}"/>
+              <Text text="{formList>/0/Maktx}"></Text>
+              <Label text="{i18n>FPLANT}"/>
+              <Text text="{formList>/0/Werks}"></Text>
+              <Label text="{i18n>FINSPLOT}"/>
+              <Text text="{formList>/0/Prueflos}"></Text>
+            </f:content>
+          </f:SimpleForm>
+        </l:content>
+      </l:Grid>
+ 
+      <Table id="charTable"  inset="true" items="{path: 'charList>/charset'}" fixedLayout="false">
+       <headerToolbar>
+      <Toolbar>
+        <Title text="{i18n>CHARACTERISTICS}" level="H2"/>
+      </Toolbar>
+       </headerToolbar>
+       <columns>
+        <Column  minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>MASTCHAR}" mergeDuplicates="true" />
+          </Column>
+          <Column  minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>SHORTTEXT}" mergeDuplicates="true" />
+          </Column>
+          <Column  minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>SPECIFICATION}" mergeDuplicates="true" />
+          </Column>
+          <Column  minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>INSPECTED}" />
+          </Column>
+          <Column  minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>RESULT}" wrapping="true" />
+          </Column>
+          <Column  minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>STATUS}" wrapping="true" />
+          </Column>
+     </columns>
+      <items>
+      <ColumnListItem>
+        <cells>
+            <Text text="{charList>MstrChar}"  tooltip="{i18n>MASTCHAR}"></Text>
+            <Text text="{charList>CharDescr}" tooltip="{i18n>SHORTTEXT}"></Text>
+             <HBox>
+            <Text text="{charList>LwTolLmt}-{charList>UpTolLmt} {charList>MeasUnit}"
+              tooltip="{i18n>SPECIFICATION}" visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityinsp.util.Formatter.status'}"></Text>
+            <Text text="" tooltip="{i18n>SPECIFICATION}" visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityinsp.util.Formatter.visibleStatus'}"></Text>
+              </HBox>
+           <Input value="{charList>Inspected}" tooltip="{i18n>INSPECTED}" change="changeInspect"></Input>
+           
+              <HBox>
+              	<!-- PS2020-678 -->
+            <!--<Input value="{charList>Result}" tooltip="{i18n>RESULT}" change="validRange" visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityinsp.util.Formatter.status'}" enabled="false"></Input>
+             <Input id="result" value="{charList>Result}" class="paddingalign" tooltip="{i18n>RESULT}" showValueHelp="true"  visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityinsp.util.Formatter.visibleStatus'}"
+                valueHelpRequest="handleValueHelpResult" enabled="false" valueHelpOnly="true"></Input> -->
+               <!-- <Input value="{charList>Result}" tooltip="{i18n>RESULT}" change="validRange" visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityinsp.util.Formatter.status'}" enabled="false"></Input>-->
+               <Input value="{charList>Result}" tooltip="{i18n>RESULT}" change="validRange" visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityinsp.util.Formatter.status'}" enabled="true"></Input>
+             <Input id="result" value="{charList>Result}" class="paddingalign" tooltip="{i18n>RESULT}" showValueHelp="true"  visible="{path:'charList>Flag', formatter : 'zzitelligence.labs.dc.qualityInsp.util.Formatter.visibleStatus'}"
+                valueHelpRequest="handleValueHelpResult" enabled="false" valueHelpOnly="true"></Input>
+            </HBox>
+              <RadioButtonGroup  columns="3"  select="onSelect" selectedIndex="{charList>IndexD}">
+              <buttons>
+                <RadioButton text="{i18n>ACCEPT}" />
+                <RadioButton text="{i18n>REJECT}" />
+              </buttons>
+            </RadioButtonGroup>
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
+    </content>
+    <footer>
+      <Bar>
+        <contentRight>
+          <Button id="save" icon="sap-icon://save" text="{i18n>SAVE}"
+            type="Accept" press="_onSave" />
+        </contentRight>
+      </Bar>
+    </footer>
+  </Page>
+    
+</mvc:View>

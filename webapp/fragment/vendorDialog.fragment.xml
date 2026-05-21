@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <SelectDialog
+    title=""
+    class="sapUiPopupWithPadding"
+    items="{vendorList>/vendorF4helpSet}"
+    search="_valueHelpVendorSearch"
+    confirm="_valueHelpVendorClose"
+    cancel="_valueHelpVendorClose">
+    <StandardListItem
+      title="{vendorList>Lifnr}"
+      description="{vendorList>Mcod1}"
+       />
+  </SelectDialog>
+</core:FragmentDefinition>

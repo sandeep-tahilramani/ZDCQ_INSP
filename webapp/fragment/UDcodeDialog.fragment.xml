@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <SelectDialog
+    class="sapUiPopupWithPadding"
+    items="{UDList>/UDcodeF4helpSet}"
+    search="_handleValueHelpUDcodeSearch"
+    confirm="_handleValueHelpUDcodeClose"
+    cancel="_handleValueHelpUDcodeClose">
+    <StandardListItem
+      title="{UDList>Ss}"
+      description="{UDList>Vc} - {UDList>Kurztext}"
+      info="{UDList>Code}"
+       />
+  </SelectDialog>
+</core:FragmentDefinition>

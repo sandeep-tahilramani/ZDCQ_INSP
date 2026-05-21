@@ -1,0 +1,22 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <P13nDialog ok="handleFilterClose" title="Filter" cancel="handleFilterClose" showReset="true"
+    reset="handleFilterReset">
+    <panels>
+    <P13nFilterPanel visible="true" type="filter"
+        containerQuery="true"
+        items="{
+                    path: '/ColumnCollection'
+                }"
+        filterItems="{
+                    path: '/FilterItems'
+                }">
+        <P13nItem columnKey="{path}" text="{text}" />
+        <filterItems>
+          <P13nFilterItem columnKey="{columnKeyModel}"
+            operation="{operationModel}"/>
+        </filterItems>
+      </P13nFilterPanel>
+    </panels>
+  </P13nDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,134 @@
+<mvc:View controllerName="zzitelligence.labs.dc.qualityinsp.zdcqins.controller.UDSet"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified" 
+    xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+    xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core">
+    <Page title="{i18n>USAGEDECISION}" class="sapUiSizeCompact" showNavButton="true" navButtonPress="_onNavBack">
+    <content>
+      <l:Grid defaultSpan="L12 M12 S12" width="auto">
+        <l:content>
+          <f:SimpleForm id="udForm" minWidth="1024" title="{i18n>INSPDETAILS}"
+            maxContainerCols="2">
+            <f:content>
+              <Label text="{i18n>FWEIGHTTKTNO}" />
+              <Text text="{udformList>/0/WtTicketNum}"></Text>
+              <Label text="{i18n>FPLANT}" />
+              <Text text="{udformList>/0/Werks}"></Text>
+              <Label text="{i18n>FMATERIAL}" />
+              <Text text="{udformList>/0/Matnr}"></Text>
+               <Label text="{i18n>FDESCRIPTION}" />
+              <Text text="{udformList>/0/Maktx}"></Text>
+              <Label text="{i18n>FBATCH}" />
+              <Text text="{udformList>/0/Charg}"></Text>
+            </f:content>
+          </f:SimpleForm>
+        </l:content>
+      </l:Grid>
+      <Table id="udTable" items="{udList>/udset}" inset="true">
+        <headerToolbar>
+          <Toolbar>
+            <Label text="{i18n>CHARACTERISTICS}" />
+            <ToolbarSpacer />
+          </Toolbar>
+        </headerToolbar>
+        <columns>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>CHARACTERISTIC}" mergeDuplicates="true" />
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>SPECIFICATION}" mergeDuplicates="true" />
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>SAMPLEQTY}" mergeDuplicates="true" />
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>RESULT}" />
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+            <Text text="{i18n>VALUATION}" wrapping="true" />
+          </Column>
+        </columns>
+        <ColumnListItem>
+          <cells>
+            <Text text="{udList>CharDescr}" tooltip="{i18n>CHARACTERSTIC}"></Text>
+            <Text text="{udList>Specification}" tooltip="{i18n>SPECIFICATION}"></Text>
+            <Text text="{udList>Inspected}" tooltip="{i18n>SAMPLEQTY}"></Text>
+            <Text text="{udList>Result}" tooltip="{i18n>RESULT}"></Text>
+            <Text text="{udList>Evaluation}" tooltip="{i18n>VALUATION}"></Text>
+          </cells>
+        </ColumnListItem>
+      </Table>
+      <l:Grid defaultSpan="L12 M12 S12" width="auto">
+        <l:content>
+          <f:SimpleForm minWidth="1024" maxContainerCols="3"
+            id="simpleForm" editable="true" layout="ResponsiveGridLayout"
+            labelSpanL="4" labelSpanM="4" emptySpanL="4" emptySpanM="4"
+            columnsL="1" columnsM="1" class="editableForm">
+            <f:content>
+              <Label text="{i18n>SLOC}"/>
+              <Input id="udSdlc"  placeholder="{i18n>STLOCPH}" 
+                showValueHelp="true" valueHelpRequest="handleValueSloc" valueHelpOnly="false" change="handleLiveChange" showSuggestion="true" suggest="handleSuggest" suggestionItems="{/StrLocationF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Lgort}" additionalText="{Lgobe}"  />
+                </suggestionItems>
+              </Input>
+             <!--  <HBox>
+              <Input id="udSdlc"  placeholder="{i18n>STLOCPH}" 
+                showValueHelp="true" valueHelpRequest="handleValueSloc" change="changeSLOC" valueHelpOnly="true">
+              </Input>
+                  <core:Icon id="cancelSloc" press="pressCancel" src="sap-icon://sys-cancel-2" visible="false">
+                  </core:Icon>
+              </HBox> 
+              <MultiInput id="udSdlc" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleValueSloc">
+            </MultiInput>-->
+              <Label text="{i18n>UDCODE}" required="true"/>
+              <Input id="udcode" type="Text" placeholder="{i18n>UDCODEPH}"
+                showValueHelp="true" valueHelpRequest="handleValueUDcode" valueHelpOnly="false" change="handleLiveChange" showSuggestion="true" suggest="handleSuggest" suggestionItems="{/UDCodeF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Ss}" additionalText="{Vc}-{Kurztext}" info="{Code}"  />
+                </suggestionItems>
+              </Input>
+              <Input id="uddata" enabled="false" type="Text" >
+              </Input>
+              <Label text="{i18n>INSLOTQTY}" />
+              <Input id="udQty" enabled="false" type="Text" 
+                maxLength="08" value="{path:'udformList>/0/Qty', type:'sap.ui.model.type.Float'}">
+              </Input>
+               <Label text="{i18n>QTYPOST}" />
+                <HBox>
+                <List items="{
+                      path: 'qty>/qtyList'
+                    }" id="stockList">
+                <CustomListItem>
+                  <Toolbar id="tlbar">
+                      <Select
+                          selectedKey="{qty>selectedKey}"
+                           items="{
+                      path: 'qty>StockCollection'
+                    }" change = "onSelectionChange">
+                          <core:Item  key="{path:'qty>Name', formatter : '.getI18nValue'}" text="{path:'qty>Name', formatter : '.getI18nValue'}" />
+                      </Select>
+                   <Input type="Text" id="inputQty" value="{qty>qualityColl}" change="onQtyChange" enabled="{qty>flag}"
+                        valueState="{qty>qtyvalueState}" valueStateText="{i18n>VAIDQTY}"></Input>
+                  </Toolbar>
+                </CustomListItem>
+              </List>
+               <Button id="addQty" icon="sap-icon://add" press="onaddQty"/>
+               </HBox>
+            </f:content>
+          </f:SimpleForm>
+        </l:content>
+      </l:Grid>
+    </content>
+    <footer>
+      <Bar>
+         <contentRight>
+             <Button type="Accept" text="{i18n>POST}" press="_onPost"></Button>
+              </contentRight>
+      </Bar>
+    </footer>
+  </Page>
+    
+</mvc:View>

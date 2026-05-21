@@ -1,0 +1,175 @@
+<mvc:View controllerName="zzitelligence.labs.dc.qualityinsp.zdcqins.controller.QualityInsp"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core" 
+    xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml">
+    <Page title="{i18n>QUALITYINSP}" class="sapUiSizeCompact">
+    <content>
+   <l:Grid defaultSpan="L12 M12 S12" width="auto">
+        <l:content>
+          <f:SimpleForm minWidth="1024" maxContainerCols="3"
+            id="weightTForm" editable="true" layout="ResponsiveGridLayout"
+            labelSpanL="4" labelSpanM="4" emptySpanL="4" emptySpanM="4"
+            columnsL="1" columnsM="1" class="editableForm">
+            <f:content>
+              <Label text="{i18n>PLANT}" required="true"/>
+              <Input id="plant" type="Text" placeholder="{i18n>PLANTPH}"
+                showValueHelp="true"  valueHelpRequest="valueHelpPlant" showSuggestion="true" valueHelpOnly="false" change="handleLiveChange"
+               suggest="handleSuggest" suggestionItems="{/PlantF4HelpSet}">
+              <suggestionItems>
+                <core:ListItem text="{Werks}" additionalText="{Name1}"/>
+              </suggestionItems>
+              </Input>
+              <Input id="plantname" type="Text" enabled="false"></Input>
+               <Label text="{i18n>WEIGHTTKTNO}" />
+              <Input id="fromWTN" type="Text" placeholder="{i18n>WTNPH}" enabled="false" valueHelpOnly="false"
+                 showValueHelp="true" valueHelpRequest="valueHelpWeightTctNo" change="handleLiveChange" showSuggestion="true" suggest="handleSuggest" suggestionItems="{/WeighTicketF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{WtTicketNum}" />
+                </suggestionItems>
+              </Input>
+              <Input id="toWTN" type="Text" placeholder="{i18n>WTNPH}" enabled="false" valueHelpOnly="false"
+                 showValueHelp="true" valueHelpRequest="valueHelpWeightTctNo" change="handleLiveChange" showSuggestion="true" suggest="handleSuggest" suggestionItems="{/WeighTicketF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{WtTicketNum}" />
+                </suggestionItems>
+              </Input>
+              <Label text="{i18n>MATERIAL}" />
+              <Input id="fromMat" type="Text" placeholder="{i18n>MATPH}" enabled="false" change="handleLiveChange"
+                showValueHelp="true" valueHelpOnly="false" valueHelpRequest="valueHelpMaterial" showSuggestion="true" suggest="handleSuggest"
+suggestionItems="{/PlantWiseMaterialF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Matnr}" additionalText="{Maktg}" />
+                </suggestionItems>
+              </Input>
+              <Input id="toMat" type="Text" placeholder="{i18n>MATPH}" enabled="false" change="handleLiveChange"
+                 showValueHelp="true" valueHelpOnly="false" valueHelpRequest="valueHelpMaterial" showSuggestion="true" suggest="handleSuggest"
+suggestionItems="{/PlantWiseMaterialF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Matnr}" additionalText="{Maktg}" />
+                </suggestionItems>
+              </Input>
+              <Label text="{i18n>DATE}" />
+              <DatePicker id="stDate"
+                tooltip="{i18n>STARTDATE}" valueFormat="yyyy-MM-dd" maxLength="8"
+                change="onDateChange" />
+              <DatePicker id="endDate"
+                tooltip="{i18n>ENDDATE}" valueFormat="yyyy-MM-dd" maxLength="8" change="onDateChange" />
+              <Label text="{i18n>VENDOR}"/>
+              <Input id="vendor" type="Text" placeholder="{i18n>VENDORPH}" change="handleLiveChange"
+                  showValueHelp="true" valueHelpOnly="false" valueHelpRequest="valueHelpVendor" showSuggestion="true" suggest="handleSuggest"
+                  suggestionItems="{/VendorF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Lifnr}" additionalText="{Mcod1}" />
+                </suggestionItems>
+              </Input>
+              <Label text="{i18n>INSPLOT}" />
+              <Input id="fromInsLot" type="Text" placeholder="{i18n>INSLOTPH}" enabled="false" valueHelpOnly="false" valueHelpRequest="valueHelpInsLot" change="handleLiveChange"
+                showValueHelp="true" showSuggestion="true" suggest="handleSuggest" suggestionItems="{/InspF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Prueflos}"  />
+                </suggestionItems>
+              </Input>
+              <Input id="toInsLot" type="Text" placeholder="{i18n>INSLOTPH}" enabled="false" valueHelpOnly="false" valueHelpRequest="valueHelpInsLot" change="handleLiveChange"
+               showValueHelp="true" showSuggestion="true" suggest="handleSuggest"    suggestionItems="{/InspF4HelpSet}">
+                <suggestionItems>
+                  <core:ListItem text="{Prueflos}"  />
+                </suggestionItems>
+              </Input>
+              <Label text="{i18n>STATUS}" required="true"/>
+               <Select id="status" change = "onSelectionChange">
+                 <core:Item  key="" text=""/>
+                 <core:Item  key="03" text="{i18n>OPENLOTS}" />
+                 <core:Item  key="00" text="{i18n>EDITRESULT}" />
+                 <core:Item  key="04" text="{i18n>W/OUD}" />
+               </Select>
+              <Label></Label>
+              <Button id="searchbtn" type="Accept" text="{i18n>DETAILS}"
+                press="handleSearch"></Button>
+              <!-- <Button id="resetbtn" type="Accept" text="{i18n>RESET}"
+                press="handleReset"></Button> -->
+            </f:content>
+          </f:SimpleForm>
+        </l:content>
+      </l:Grid>
+      <IconTabBar id="tabBar" visible="false">
+       <content>
+        <!--  <OverflowToolbar>
+                <SearchField id="SrchId" selectOnFocus="false"
+                    liveChange="uiSearchPress">
+                    <layoutData>
+                      <OverflowToolbarLayoutData
+                        minWidth="200px" maxWidth="300px" shrinkable="true" />
+                    </layoutData>
+                  </SearchField>
+                  <Button icon="sap-icon://sort" press="uiSortPress" />
+                  <Button icon="sap-icon://filter" press="uiFilterPress" />
+                  <Button icon="sap-icon://group-2" press="uiGroupPress" />
+                  <Button icon="sap-icon://user-settings" press="onPersoButtonPressedForAll" />
+            </OverflowToolbar>-->
+       <Table id="inspTable"  items="{}"
+              width="100%" growing="true" growingThreshold="100" mode="SingleSelectLeft" updateFinished="onUpdateFinished">
+              <columns>
+                <Column id="wtNo" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>WTNO}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                 <Column id="itemNo" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>ITEMNO}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                <Column id="inspLot" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>INSPLOT}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                 <Column id="material" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>MATERIAL}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                <Column id="matDesc" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>DESCRIPTION}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                <Column id="qty" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>QTY}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+               <!--  <Column id="uom" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>UOM}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column> -->
+                <Column id="vendorName" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>VENDOR}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                <Column id="batch" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>BATCH}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+                <Column id="po" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                  <Text text="{i18n>PURCHORDER}" class="labelBold" mergeDuplicates="true" wrapping="true"/>
+                </Column>
+              </columns>
+              <ColumnListItem vAlign="Middle" editable="false" id="custList">
+                <cells>
+                  <Text text="{WtTicketNum}" tooltip="{i18n>WTNO}"></Text>
+                  <Text text="{ItemNum}" tooltip="{i18n>ITEMNO}"></Text>
+                  <Text text="{Prueflos}" tooltip="{i18n>INSPLOT}"></Text>
+                  <Text text="{Matnr}" tooltip="{i18n>MATERIAL}"></Text>
+                  <Text text="{Maktx}" tooltip="{i18n>DESCRIPTION}"></Text>
+                  <Text text="{path:'Qty', type:'sap.ui.model.type.Float'} {Uom}" tooltip="{i18n>QTY}"></Text>
+                 <!--  <Text text="{Uom}" tooltip="{i18n>UOM}"></Text> -->
+                  <Text text="{Vendor}" tooltip="{i18n>Vendor}"></Text>
+                  <Text text="{Charg}" tooltip="{i18n>Batch}"></Text>
+                  <Text text="{Ebeln}" tooltip="{i18n>PURCHORDER}"></Text>
+                </cells>
+              </ColumnListItem>
+            </Table>
+          </content>
+          </IconTabBar>
+    </content>
+    <footer>
+         <Bar>
+           <contentRight>
+              <Button id="inspbtn" icon="sap-icon://record" text="{i18n>RESULTSRECORD}"
+                type="Accept" press="_onRecordResults" visible="false"/>
+              <Button id="udbtn" icon="sap-icon://decision" text="{i18n>UD}"
+                type="Accept" press="_onUD" visible="false"/>
+               <Button id="editResBut" icon="sap-icon://record" text="{i18n>EDITRESULT}"
+                type="Accept" press="_onEditResult" visible="false"/>   
+           </contentRight>
+         </Bar>
+    </footer>
+  </Page>
+</mvc:View>

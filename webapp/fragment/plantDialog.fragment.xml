@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <SelectDialog
+    title=""
+    class="sapUiPopupWithPadding"
+    items="{/PlantF4HelpSet}"
+    search="_valueHelpPlantSearch"
+    confirm="_valueHelpPlantClose"
+    cancel="_valueHelpPlantClose">
+    <StandardListItem
+      title="{Werks}"
+      description="{Name1}"
+       />
+  </SelectDialog>
+</core:FragmentDefinition>

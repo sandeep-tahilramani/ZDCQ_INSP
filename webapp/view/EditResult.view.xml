@@ -1,0 +1,70 @@
+<mvc:View controllerName="zzitelligence.labs.dc.qualityinsp.zdcqins.controller.EditResult"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"  xmlns:u="sap.ui.unified"  xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml" height="100%" width="100%">
+    <Page title="{i18n>EDITRESULT}" class="sapUiSizeCompact" showNavButton="true" navButtonPress="_onNavBack">
+		<content>
+			<l:Grid defaultSpan="L12 M12 S12" width="auto">
+				<l:content>
+					<f:SimpleForm id="udForm" minWidth="1024" title="{i18n>INSPDETAILS}" maxContainerCols="2">
+						<f:content>
+							<Label text="{i18n>FWEIGHTTKTNO}"/>
+							<Text text="{udformList>/0/WtTicketNum}"/>
+							<Label text="{i18n>FPLANT}"/>
+							<Text text="{udformList>/0/Werks}"/>
+							<Label text="{i18n>FMATERIAL}"/>
+							<Text text="{udformList>/0/Matnr}"/>
+							<Label text="{i18n>FDESCRIPTION}"/>
+							<Text text="{udformList>/0/Maktx}"/>
+							<Label text="{i18n>INSPLOT}"/>
+							<Text text="{udformList>/0/Prueflos}"/>
+						</f:content>
+					</f:SimpleForm>
+				</l:content>
+			</l:Grid>
+			<Table id="udTable" items="{udList>/udset}" inset="true">
+				<headerToolbar>
+					<Toolbar>
+						<Label text="{i18n>CHARACTERISTICS}" level="H2"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+						<Text text="{i18n>CHARACTERISTIC}" mergeDuplicates="true"/>
+					</Column>
+					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+						<Text text="{i18n>SPECIFICATION}" mergeDuplicates="true"/>
+					</Column>
+					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+						<Text text="{i18n>RESULT}"/>
+					</Column>
+					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+						<Text text="{i18n>VALUATION}" wrapping="true"/>
+					</Column>
+				</columns>
+				<ColumnListItem>
+					<cells>
+						<Text text="{udList>CharDescr}" tooltip="{i18n>CHARACTERSTIC}"/>
+						<Text text="{udList>Specification}" tooltip="{i18n>SPECIFICATION}"/>
+						<Input value="{path:'udList>Result'}" tooltip="{i18n>RESULT}" change="validRange" enabled="true"/>
+						<RadioButtonGroup columns="2" selectedIndex="{udList>Evaluation}">
+							<buttons>
+								<RadioButton text="{i18n>ACCEPT}"/>
+								<RadioButton text="{i18n>REJECT}"/>
+							</buttons>
+						</RadioButtonGroup>
+					</cells>
+				</ColumnListItem>
+			</Table>
+		</content>
+		<footer>
+			<Bar>
+				<contentRight>
+					<Button type="Accept" text="{i18n>UPDATERESULT}" press="_onUpdate"/>
+				</contentRight>
+			</Bar>
+		</footer>
+	</Page>
+</mvc:View>

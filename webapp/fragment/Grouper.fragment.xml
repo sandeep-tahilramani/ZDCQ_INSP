@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <P13nDialog ok="handleGrouperClose" title="Group" cancel="handleGrouperClose" showReset="true"
+    reset="handleGrouperReset">
+    <panels>
+    <P13nGroupPanel maxGroups="1" visible="true" type="group"
+        containerQuery="true"
+        items="{
+                    path: '/ColumnCollection'
+                }"
+        groupItems="{
+                    path: '/SortItems'
+                }">
+        <P13nItem columnKey="{path}" text="{text}" />
+        <groupItems>
+          <P13nGroupItem columnKey="{columnKeyModel}" operation="{operationModel}"  />
+        </groupItems>
+      </P13nGroupPanel>
+    </panels>
+  </P13nDialog>
+</core:FragmentDefinition>

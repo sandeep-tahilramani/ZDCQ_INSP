@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title=""
+		class="sapUiPopupWithPadding"
+		items="{slocList>/slocF4helpSet}"
+		search="_handleValueHelpSlocSearch"
+		confirm="_handleValueHelpSlocClose"
+		cancel="_handleValueHelpSlocClose">
+		<StandardListItem			
+			title="{slocList>Lgort}"
+			description="{slocList>Lgobe}"
+			 />
+	</SelectDialog>
+</core:FragmentDefinition>
